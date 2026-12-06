@@ -1,0 +1,168 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Google Sans Medium', Arial, sans-serif;
+}
+
+body {
+    background-image: url("OIP.webp");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    padding: 15px;
+    color: darkgreen;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Шапка */
+.header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    background: darkolivegreen;
+    color: white;
+    border-radius: 12px;
+    margin-bottom: 16px;
+}
+
+.logo {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Кнопки меню */
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.nav-btn,
+#about-btn,
+#btn-3d,
+#archive-btn,
+#lesson-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    padding: 12px 22px;
+    background-color: rgba(255, 255, 255, 0.85);
+    border: 3px solid darkgreen;
+    border-radius: 10px;
+    cursor: pointer;
+    color: darkgreen;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+    background-color: darkolivegreen;
+    color: white;
+}
+
+/* Общие карточки и заголовки */
+.section-title {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 16px;
+    padding: 10px;
+    background-color: rgba(255, 255, 255, 0.85);
+    border-radius: 10px;
+}
+
+.card, .news {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 24px;
+    margin-bottom: 20px;
+    background-color: rgba(255, 255, 255, 0.95);
+    color: darkgreen;
+    border-radius: 12px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.news img {
+    max-width: 100%;
+    max-height: 450px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.news-date {
+    font-size: 14px;
+    color: darkolivegreen;
+    font-weight: bold;
+}
+
+/* Сетка для галереи и занятий */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.grid img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Модальное окно для фото */
+.zoomable-img {
+    cursor: zoom-in;
+    transition: transform 0.2s ease;
+}
+
+.zoomable-img:hover {
+    transform: scale(1.02);
+}
+
+#image-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.85);
+    justify-content: center;
+    align-items: center;
+}
+
+#modal-img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 10px;
+}
+
+#close-modal {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}
+
+#groups-menu .nav-btn {
+    max-width: 380px;
+    text-align: center;
+}
+
