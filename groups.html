@@ -22,27 +22,29 @@
         <a href="map.html" class="nav-btn">3D-карта достопримечательностей</a>
     </nav>
 
-    <h2 class="section-title">Группы детского сада</h2>
+    <main>
+        <h2 class="section-title">Группы детского сада</h2>
 
-    <!-- Кнопки выбора групп -->
-    <div class="buttons" id="groups-menu">
-        <button type="button" class="nav-btn" id="btn-group-1" data-folder="group-1">Группа № 1 «Полянка» (2–3 года)</button>
-        <button type="button" class="nav-btn" id="btn-group-2" data-folder="group-2">Группа № 2 «Ягодка» (1–2 года)</button>
-        <button type="button" class="nav-btn" id="btn-group-3" data-folder="group-3">Группа № 3 «Капитошка» (3–4 года)</button>
-        <button type="button" class="nav-btn" id="btn-group-4" data-folder="group-4">Группа № 4 «Радуга» (6–7 лет)</button>
-        <button type="button" class="nav-btn" id="btn-group-5" data-folder="group-5">Группа № 5 «Росинка» (5–6 лет)</button>
-        <button type="button" class="nav-btn" id="btn-group-6" data-folder="group-6">Группа № 6 «Солнышко» (5–6 лет)</button>
-        <button type="button" class="nav-btn" id="btn-continuity" data-folder="continuity">Преемственность в работе детского сада и школы</button>
-    </div>
-
-    <!-- Контейнер для вывода выбранной группы и фото -->
-    <div id="group-content">
-        <div class="card">
-            <p>Выберите группу выше, чтобы посмотреть информацию и фотографии.</p>
+        <!-- Кнопки выбора группы -->
+        <div class="buttons" id="groups-menu">
+            <button class="nav-btn" data-group="polyanka">Группа № 1 «Полянка» (2–3 года)</button>
+            <button class="nav-btn" data-group="yagodka">Группа № 2 «Ягодка» (1–2 года)</button>
+            <button class="nav-btn" data-group="kapitoshka">Группа № 3 «Капитошка» (3–4 года)</button>
+            <button class="nav-btn" data-group="raduga">Группа № 4 «Радуга» (6–7 лет)</button>
+            <button class="nav-btn" data-group="rosinka">Группа № 5 «Росинка» (5–6 лет)</button>
+            <button class="nav-btn" data-group="solnyshko">Группа № 6 «Солнышко» (5–6 лет)</button>
+            <button class="nav-btn" data-group="preemstvennost">Преемственность в работе детского сада и школы</button>
         </div>
-    </div>
+
+        <!-- Сюда загружается информация и фото выбранной группы -->
+        <div id="group-content">
+            <div class="card">
+                <p>Выберите группу выше, чтобы посмотреть информацию и фотографии.</p>
+            </div>
+        </div>
+    </main>
 </div>
 
-<script src="script.js" defer></script>
+<script src="script.js"></script>
 </body>
 </html>

@@ -6,13 +6,13 @@
 }
 
 body {
-    background-image: url("OIP.webp");
+    background-image: url("OIP.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     background-attachment: fixed;
     padding: 15px;
-    color: darkgreen;
+    color: darkslategrey;
 }
 
 .container {

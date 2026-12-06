@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Управление сайтом — МБДОУ № 55</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .admin-form {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-width: 650px;
+            width: 100%;
+            margin: 0 auto;
+            text-align: left;
+        }
+        .admin-form label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .admin-form input,
+        .admin-form textarea,
+        .admin-form select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid darkolivegreen;
+            border-radius: 8px;
+            font-size: 16px;
+            background-color: white;
+            color: darkslategrey;
+        }
+        .admin-form textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+        .row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .status-msg {
+            font-weight: bold;
+            text-align: center;
+            margin-top: 10px;
+            min-height: 24px;
+        }
+        @media (max-width: 600px) {
+            .row-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header class="header">
+        <img src="Gerb.jpg" alt="Герб МБДОУ" class="logo">
+        <h1>Публикация материалов в GitHub</h1>
+    </header>
+
+    <nav class="buttons">
+        <a href="index.html" class="nav-btn">← На главную сайта</a>
+        <a href="groups.html" class="nav-btn">Перейти к группам</a>
+    </nav>
+
+    <!-- Общие настройки GitHub (сохраняются в браузере) -->
+    <div class="card">
+        <div class="admin-form">
+            <details open>
+                <summary style="cursor:pointer; font-weight:bold; font-size: 18px;">⚙️ Настройки репозитория GitHub</summary>
+                <div style="display:flex; flex-direction:column; gap:10px; margin-top:12px;">
+                    <input type="text" id="gh-owner" placeholder="Логин на GitHub (например: Andy-Z0z)" required>
+                    <input type="text" id="gh-repo" placeholder="Название репозитория (например: mbdou55-kolosok)" required>
+                    <input type="password" id="gh-token" placeholder="GitHub Personal Access Token (github_pat_... или ghp_...)" required>
+                </div>
+            </details>
+        </div>
+    </div>
+
+    <!-- Переключатель вкладок -->
+    <div class="tabs">
+        <button type="button" class="nav-btn active" id="tab-news-btn">Добавить новость</button>
+        <button type="button" class="nav-btn" id="tab-group-btn">Обновить группу</button>
+    </div>
+
+    <!-- ВКЛАДКА 1: Добавление новости в Posts/News -->
+    <div class="card" id="news-section">
+        <h2 style="margin-bottom: 10px;">Новая публикация в Posts/News</h2>
+        <form id="post-form" class="admin-form">
+            <div class="row-2">
+                <div>
+                    <label for="post-id">Номер поста (папка):</label>
+                    <input type="number" id="post-id" min="1" value="1" required>
+                </div>
+                <div>
+                    <label for="post-date">Дата публикации:</label>
+                    <input type="date" id="post-date" required>
+                </div>
+            </div>
+
+            <div>
+                <label for="post-title">Заголовок новости:</label>
+                <input type="text" id="post-title" placeholder="Например: Младшая группа «Полянка»..." required>
+            </div>
+
+            <div>
+                <label for="post-text">Текст новости:</label>
+                <textarea id="post-text" placeholder="Подробное описание события..." required></textarea>
+            </div>
+
+            <div>
+                <label for="post-image">Фотография:</label>
+                <input type="file" id="post-image" accept="image/*" required>
+            </div>
+
+            <button type="submit" class="nav-btn active" style="width:100%;">Опубликовать новость</button>
+            <div id="news-status" class="status-msg"></div>
+        </form>
+    </div>
+
+    <!-- ВКЛАДКА 2: Обновление группы в Posts/Groups -->
+    <div class="card" id="group-section" style="display: none;">
+        <h2 style="margin-bottom: 10px;">Обновление раздела в Posts/Groups</h2>
+        <form id="group-form" class="admin-form">
+            <div>
+                <label for="group-select">Выберите группу / раздел:</label>
+                <select id="group-select" required>
+                    <option value="polyanka">Группа № 1 «Полянка» (2–3 года)</option>
+                    <option value="yagodka">Группа № 2 «Ягодка» (1–2 года)</option>
+                    <option value="kapitoshka">Группа № 3 «Капитошка» (3–4 года)</option>
+                    <option value="raduga">Группа № 4 «Радуга» (6–7 лет)</option>
+                    <option value="rosinka">Группа № 5 «Росинка» (5–6 лет)</option>
+                    <option value="solnyshko">Группа № 6 «Солнышко» (5–6 лет)</option>
+                    <option value="preemstvennost">Преемственность детского сада и школы</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="group-teacher">Воспитатель (необязательно):</label>
+                <input type="text" id="group-teacher" placeholder="ФИО воспитателя (оставьте пустым, чтобы не менять)">
+            </div>
+
+            <div>
+                <label for="group-desc">Описание группы:</label>
+                <textarea id="group-desc" placeholder="Расскажите о группе (оставьте пустым, чтобы сохранить текущее описание)"></textarea>
+            </div>
+
+            <div>
+                <label for="group-image">Добавить фотографию в галерею группы:</label>
+                <input type="file" id="group-image" accept="image/*">
+            </div>
+
+            <button type="submit" class="nav-btn active" style="width:100%;">Сохранить в группу</button>
+            <div id="group-status" class="status-msg"></div>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // 1. Автозаполнение даты и сохранённых настроек GitHub
+        document.getElementById('post-date').valueAsDate = new Date();
+        ['gh-owner', 'gh-repo', 'gh-token'].forEach(id => {
+            const saved = localStorage.getItem(id);
+            if (saved) document.getElementById(id).value = saved;
+        });
+
+        // 2. Переключение вкладок
+        const tabNewsBtn = document.getElementById('tab-news-btn');
+        const tabGroupBtn = document.getElementById('tab-group-btn');
+        const newsSection = document.getElementById('news-section');
+        const groupSection = document.getElementById('group-section');
+
+        tabNewsBtn.addEventListener('click', () => {
+            tabNewsBtn.classList.add('active');
+            tabGroupBtn.classList.remove('active');
+            newsSection.style.display = 'flex';
+            groupSection.style.display = 'none';
+        });
+
+        tabGroupBtn.addEventListener('click', () => {
+            tabGroupBtn.classList.add('active');
+            tabNewsBtn.classList.remove('active');
+            groupSection.style.display = 'flex';
+            newsSection.style.display = 'none';
+        });
+
+        // 3. Вспомогательные функции для работы с GitHub API
+        const toBase64Text = str => btoa(unescape(encodeURIComponent(str)));
+
+        const toBase64File = file => new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result.split(',')[1]);
+            reader.onerror = reject;
+            reader.readAsDataURL(file);
+        });
+
+        function getGitHubCredentials() {
+            const owner = document.getElementById('gh-owner').value.trim();
+            const repo = document.getElementById('gh-repo').value.trim();
+            const token = document.getElementById('gh-token').value.trim();
+
+            if (!owner || !repo || !token) {
+                throw new Error('Заполните логин, репозиторий и токен в настройках сверху!');
+            }
+
+            localStorage.setItem('gh-owner', owner);
+            localStorage.setItem('gh-repo', repo);
+            localStorage.setItem('gh-token', token);
+
+            return {
+                owner,
+                repo,
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Accept': 'application/vnd.github+json',
+                    'Content-Type': 'application/json'
+                }
+            };
+        }
+
+        async function getFileSha(url, headers) {
+            const res = await fetch(url, { headers });
+            if (!res.ok) return null;
+            return await res.json();
+        }
+
+        async function uploadToGitHub(owner, repo, path, base64Content, message, headers, sha = null) {
+            const body = { message, content: base64Content };
+            if (sha) body.sha = sha;
+
+            function getGitHubCredentials() {
+                const owner = document.getElementById('gh-owner').value.trim();
+                const repo = document.getElementById('gh-repo').value.trim();
+                const token = document.getElementById('gh-token').value.trim();
+
+                if (!owner || !repo || !token) {
+                    throw new Error('Заполните логин, репозиторий и токен в настройках сверху!');
+                }
+
+                localStorage.setItem('gh-owner', owner);
+                localStorage.setItem('gh-repo', repo);
+                localStorage.setItem('gh-token', token);
+
+                return {
+                    owner,
+                    repo,
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Accept': 'application/vnd.github+json',
+                        'Content-Type': 'application/json'
+                    }
+                };
+            }
+
+            async function getFileSha(url, headers) {
+                const res = await fetch(url, { headers });
+                if (!res.ok) return null;
+                return await res.json();
+            }
+
+            async function uploadToGitHub(owner, repo, path, base64Content, message, headers, sha = null) {
+                const body = { message, content: base64Content };
+                if (sha) body.sha = sha;
+                function getGitHubCredentials() {
+                    const owner = document.getElementById('gh-owner').value.trim();
+                    const repo = document.getElementById('gh-repo').value.trim();
+                    const token = document.getElementById('gh-token').value.trim();
+
+                    if (!owner || !repo || !token) {
+                        throw new Error('Заполните логин, репозиторий и токен в настройках сверху!');
+                    }
+
+                    localStorage.setItem('gh-owner', owner);
+                    localStorage.setItem('gh-repo', repo);
+                    localStorage.setItem('gh-token', token);
+
+                    return {
+                        owner,
+                        repo,
+                        headers: {
+                            'Authorization': `Bearer ${token}`,
+                            'Accept': 'application/vnd.github+json',
+                            'Content-Type': 'application/json'
+                        }
+                    };
+                }
+
+                async function getFileSha(url, headers) {
+                    const res = await fetch(url, { headers });
+                    if (!res.ok) return null;
+                    return await res.json();
+                }
+
+                async function uploadToGitHub(owner, repo, path, base64Content, message, headers, sha = null) {
+                    const body = { message, content: base64Content };
+                    if (sha) body.sha = sha;
+
+                    const apiUrl = `https://github.com{owner}/${repo}/contents/${path}`;
+                    const res = await fetch(apiUrl, {
+                        method: 'PUT',
+                        headers,
+                        body: JSON.stringify(body)
+                    });
+
+                    if (!res.ok) {
+                        const errData = await res.json().catch(() => ({}));
+                        throw new Error(errData.message || `Ошибка GitHub API (${res.status})`);
+                    }
+                }
+
+                // 4. Обработчик формы НОВОСТЕЙ (Posts/News/номер_поста)
+                document.getElementById('post-form').addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const status = document.getElementById('news-status');
+                    status.style.color = 'darkgreen';
+                    status.textContent = '⏳ Загружаем новость в Posts/News/...';
+
+                    try {
+                        const { owner, repo, headers } = getGitHubCredentials();
+                        const postId = Number(document.getElementById('post-id').value);
+                        const rawDate = document.getElementById('post-date').value.split('-').reverse().join('.');
+                        const title = document.getElementById('post-title').value.trim();
+                        const text = document.getElementById('post-text').value.trim();
+                        const file = document.getElementById('post-image').files[0];
+
+                        const ext = file.name.split('.').pop();
+                        const imageName = `photo.${ext}`;
+                        const folderPath = `Posts/News/${postId}`;
+                        const baseApi = `https://github.com{owner}/${repo}/contents/`;
+
+                        // Загружаем картинку
+                        const imgBase64 = await toBase64File(file);
+                        const existingImg = await getFileSha(baseApi + `${folderPath}/${imageName}`, headers);
+                        await uploadToGitHub(owner, repo, `${folderPath}/${imageName}`, imgBase64, `Фото для поста #${postId}`, headers, existingImg?.sha);
+
+                        // Создаём post.json
+                        const postData = { id: postId, title, text, date: rawDate, image: imageName };
+                        const existingPost = await getFileSha(baseApi + `${folderPath}/post.json`, headers);
+                        await uploadToGitHub(owner, repo, `${folderPath}/post.json`, toBase64Text(JSON.stringify(postData, null, 2)), `Пост #${postId}`, headers, existingPost?.sha);
+
+                        // Обновляем Posts/News/index.json
+                        const indexUrl = baseApi + 'Posts/News/index.json';
+                        const existingIndex = await getFileSha(indexUrl, headers);
+                        let ids = [];
+                        if (existingIndex && existingIndex.content) {
+                            ids = JSON.parse(decodeURIComponent(escape(atob(existingIndex.content))));
+                        }
+                        if (!ids.includes(postId)) ids.push(postId);
+                        ids.sort((a, b) => b - a);
+
+                        await uploadToGitHub(owner, repo, 'Posts/News/index.json', toBase64Text(JSON.stringify(ids)), `Обновлён список новостей (#${postId})`, headers, existingIndex?.sha);
+
+                        status.textContent = `✅ Пост №${postId} опубликован в Posts/News/${postId}/!`;
+                        document.getElementById('post-id').value = postId + 1;
+                        document.getElementById('post-title').value = '';
+                        document.getElementById('post-text').value = '';
+                        document.getElementById('post-image').value = '';
+                    } catch (err) {
+                        status.style.color = 'crimson';
+                        status.textContent = `❌ ${err.message}`;
+                    }
+                });
+
+                // 5. Обработчик формы ГРУПП (Posts/Groups/название_группы)
+                document.getElementById('group-form').addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const status = document.getElementById('group-status');
+                    status.style.color = 'darkgreen';
+                    status.textContent = '⏳ Сохраняем данные группы в Posts/Groups/...';
+
+                    try {
+                        const { owner, repo, headers } = getGitHubCredentials();
+                        const selectEl = document.getElementById('group-select');
+                        const folder = selectEl.value;
+                        const groupTitle = selectEl.options[selectEl.selectedIndex].text;
+                        const teacher = document.getElementById('group-teacher').value.trim();
+                        const description = document.getElementById('group-desc').value.trim();
+                        const file = document.getElementById('group-image').files[0];
+
+                        const basePath = `Posts/Groups/${folder}`;
+                        const jsonUrl = `https://github.com{owner}/${repo}/contents/${basePath}/group.json`;
+
+                        // Читаем текущий group.json, чтобы сохранить уже загруженные фото и описание
+                        const existingJson = await getFileSha(jsonUrl, headers);
+                        let groupData = { title: groupTitle, teacher: '', description: '', photos: [] };
+
+                        if (existingJson && existingJson.content) {
+                            groupData = JSON.parse(decodeURIComponent(escape(atob(existingJson.content))));
+                        }
+
+                        groupData.title = groupTitle;
+                        if (teacher) groupData.teacher = teacher;
+                        if (description) groupData.description = description;
+
+                        // Если выбрано новое фото — загружаем с уникальным именем
+                        if (file) {
+                            const ext = file.name.split('.').pop();
+                            const fileName = `photo_${Date.now()}.${ext}`;
+                            const imgBase64 = await toBase64File(file);
+                            await uploadToGitHub(owner, repo, `${basePath}/${fileName}`, imgBase64, `Фото для группы ${folder}`, headers);
+                            groupData.photos.push(fileName);
+                        }
+
+                        // Сохраняем group.json
+                        await uploadToGitHub(
+                            owner,
+                            repo,
+                            `${basePath}/group.json`,
+                            toBase64Text(JSON.stringify(groupData, null, 2)),
+                            `Обновлена группа ${folder}`,
+                            headers,
+                            existingJson?.sha
+                        );
+
+                        status.textContent = `✅ Данные сохранены в Posts/Groups/${folder}/!`;
+                        document.getElementById('group-teacher').value = '';
+                        document.getElementById('group-desc').value = '';
+                        document.getElementById('group-image').value = '';
+                    } catch (err) {
+                        status.style.color = 'crimson';
+                        status.textContent = `❌ ${err.message}`;
+                    }
+                });
+            });
+</script>
+</body>
+</html>
